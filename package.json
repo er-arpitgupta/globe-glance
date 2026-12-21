@@ -1,0 +1,35 @@
+{
+  "name": "globe-glance",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Where in the world? Explore every country with the REST Countries v5 API, backed by an offline local snapshot.",
+  "scripts": {
+    "start": "parcel index.html",
+    "build": "parcel build index.html --no-source-maps",
+    "postbuild": "node -e \"require('node:fs').cpSync('public', 'dist', { recursive: true })\"",
+    "snapshot": "node --env-file-if-exists=.env scripts/fetch-countries.mjs",
+    "test": "node --test",
+    "i18n:geo": "node scripts/generate-geo-names.mjs",
+    "i18n:capitals": "node scripts/generate-capital-names.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/er-arpitgupta/globe-glance.git"
+  },
+  "author": "Arpit Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router": "^7.8.1"
+  },
+  "devDependencies": {
+    "parcel": "^2.15.4",
+    "process": "^0.11.10"
+  }
+}

@@ -1,0 +1,127 @@
+:root {
+  --font-sans: "Inter Variable", "Inter", "Noto Sans Arabic Variable", "Noto Sans Devanagari Variable",
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", var(--font-sans);
+  --dir-sign: 1;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  --container: 1280px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-height: 64px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration: 200ms;
+
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --bg-glow: radial-gradient(1200px 500px at 10% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(6, 182, 212, 0.1), transparent 60%);
+  --surface: #ffffff;
+  --surface-2: #f1f3f9;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --text: #0f172a;
+  --text-muted: #5b6477;
+  --border: #e4e7ef;
+  --border-strong: #d3d8e4;
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-soft: #eef0ff;
+  --accent-contrast: #ffffff;
+  --ring: rgba(79, 70, 229, 0.4);
+  --success: #16a34a;
+  --warning: #d97706;
+  --skeleton-a: #eceff5;
+  --skeleton-b: #f7f8fb;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+  --gradient-text: linear-gradient(100deg, #4f46e5 10%, #0891b2 90%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --bg-glow: radial-gradient(1200px 500px at 10% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(6, 182, 212, 0.1), transparent 60%);
+  --surface: #111a2e;
+  --surface-2: #18233b;
+  --surface-glass: rgba(11, 17, 32, 0.78);
+  --text: #e6e9f2;
+  --text-muted: #97a1b8;
+  --border: #223049;
+  --border-strong: #2e3d5a;
+  --accent: #8b93ff;
+  --accent-strong: #a9afff;
+  --accent-soft: rgba(139, 147, 255, 0.14);
+  --accent-contrast: #0b1120;
+  --ring: rgba(139, 147, 255, 0.5);
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --skeleton-a: #16213a;
+  --skeleton-b: #1d2a47;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 44px -12px rgba(0, 0, 0, 0.65);
+  --gradient-text: linear-gradient(100deg, #a5acff 10%, #67e8f9 90%);
+}
+
+/* Script-specific typography: Latin display fonts lack these glyphs. */
+:lang(ar) {
+  --font-sans: "Noto Sans Arabic Variable", "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-sans);
+}
+
+:lang(hi) {
+  --font-sans: "Inter Variable", "Noto Sans Devanagari Variable", "Nirmala UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", var(--font-sans);
+}
+
+:lang(zh) {
+  --font-sans: "Inter Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-sans);
+}
+
+:lang(ja) {
+  --font-sans: "Inter Variable", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  --font-display: var(--font-sans);
+}
+
+:lang(ko) {
+  --font-sans: "Inter Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-display: var(--font-sans);
+}
+
+/* Latin-optimised negative tracking hurts CJK, Arabic and Devanagari legibility. */
+:is(:lang(ar), :lang(hi), :lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, .brand) {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] {
+  --dir-sign: -1;
+}
+
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
